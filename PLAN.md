@@ -22,3 +22,4 @@
 - 2026-10-24 v0.2.0: first git tag (0.1.0 was never tagged), with the kit-report skill; install lines, package and skill versions point at #v0.2.0
 - 2026-10-29 v0.2.1: skills/ ships in the package (files and the "./skills/*" export), so apps read both skills from node_modules; install lines, package and skill versions point at #v0.2.1
 - 2026-11-15 v0.2.2: controls (.btn, .icon-btn, .chip, tabs, pagination, segmented, menu items, accordion summary, interactive cards) set user-select: none, so a double-click or press-drag no longer selects their label or swallows the click; install lines, package and skill versions point at #v0.2.2
+- 2026-12-07 v0.2.3: .slider-row__input, a number field at the end of a slider row in place of the readout, so a value that is dragged can also be typed; shown in examples/index.html and examples/kit-forge.html; install lines, package and skill versions point at #v0.2.3
