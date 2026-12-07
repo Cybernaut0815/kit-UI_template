@@ -49,8 +49,9 @@ The seven inline knobs: `--container-w --grid-min --stack-gap --split-aside --co
 | `.field__help` | Muted hint below the control |
 | `.field__error` | Error text; pair with `aria-invalid="true"` on the control |
 | `.field--span` | A field spanning the whole `.form-grid` row |
-| `.slider-row` | Label + `<input type="range">` + value readout |
+| `.slider-row` | Label + `<input type="range">` + its value: a readout, or a number field |
 | `.slider-row__value` | Tabular readout at the row end |
+| `.slider-row__input` | A number field at the row end in place of the readout, for a value that is also typed: `<input class="input slider-row__input" type="number">` with the slider's `min`, `max` and `step`, named by `aria-labelledby` the row's label. The row then puts its label above the slider and the field, as a `.field` does. The page keeps the two in step; the unit goes in the label |
 
 ### Content
 | Class | What it is |

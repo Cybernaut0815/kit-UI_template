@@ -405,9 +405,13 @@ button.chip:not([aria-pressed="true"]):not(.is-active):where(:not(:disabled)):ho
 fieldset.field { border: 0; padding: 0; margin: 0; min-inline-size: 0; } /* radio/checkbox groups join the .field family */
 fieldset.field legend { padding: 0; margin-block-end: var(--space-2); font-size: var(--fs-small); color: var(--text-default); letter-spacing: var(--tracking-small); }
 
-/* label + <input type=range> + value readout */
+/* label + <input type=range> + its value: a readout, or a number field that sets the same value.
+   The field is wider than a readout, so its row puts the label above, as a .field does: beside them a long label wraps to a column in a narrow panel. */
 .slider-row { display: grid; grid-template-columns: minmax(0, auto) 1fr auto; align-items: center; gap: var(--space-3); font-size: var(--fs-body); }
 .slider-row__value { font-variant-numeric: tabular-nums; color: var(--text-muted); min-inline-size: 5ch; text-align: end; }
+.slider-row__input { inline-size: calc(7ch + 2 * var(--space-3)); font-variant-numeric: tabular-nums; text-align: end; } /* beside .input, whose width is the whole row: seven digits and the padding */
+.slider-row:has(> .slider-row__input) { grid-template-columns: 1fr auto; row-gap: var(--space-2); }
+.slider-row:has(> .slider-row__input) > label { grid-column: 1 / -1; font-size: var(--fs-small); letter-spacing: var(--tracking-small); }
 
 .segmented { position: relative; display: inline-flex; gap: 2px; padding: 3px; background: var(--bg-surface-2); border-radius: var(--radius); } /* relative: contains the hidden radios */
 .segmented input { position: absolute; opacity: 0; pointer-events: none; }

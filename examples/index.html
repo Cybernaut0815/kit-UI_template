@@ -202,6 +202,11 @@
           <input id="f-iter" type="range" min="0" max="16" value="4" oninput="this.nextElementSibling.textContent = this.value">
           <output class="slider-row__value">4</output>
         </div>
+        <div class="slider-row field--span">
+          <label for="f-step" id="f-step-label">Step (m)</label>
+          <input id="f-step" type="range" min="0" max="2" step="0.05" value="0.5" oninput="this.nextElementSibling.value = this.value">
+          <input class="input slider-row__input" type="number" min="0" max="2" step="0.05" value="0.5" aria-labelledby="f-step-label" oninput="this.previousElementSibling.value = this.value" onchange="this.value = this.previousElementSibling.value">
+        </div>
       </form>
     </section>
 

@@ -38,7 +38,7 @@
               </div>
             </fieldset>
             <div class="slider-row"><label for="min">Min parcel</label><input id="min" type="range" min="400" max="4000" step="100" value="1400"><output class="slider-row__value" id="min-out"></output></div>
-            <div class="slider-row"><label for="street">Street</label><input id="street" type="range" min="2" max="14" value="6"><output class="slider-row__value" id="street-out"></output></div>
+            <div class="slider-row"><label for="street" id="street-label">Street (m)</label><input id="street" type="range" min="2" max="14" value="6"><input class="input slider-row__input" id="street-num" type="number" min="2" max="14" value="6" aria-labelledby="street-label"></div>
             <div class="slider-row"><label for="depth">Depth</label><input id="depth" type="range" min="1" max="7" value="5"><output class="slider-row__value" id="depth-out"></output></div>
             <div class="toolbar">
               <div class="field"><label class="sr-only" for="seed">Seed</label><input class="input" id="seed" type="number" value="4" min="1" placeholder="Seed"></div>
@@ -129,7 +129,7 @@
     function update() {
       var o = opts(), seed = +$('seed').value || 1, t0 = performance.now(), parcels = generate(seed, o);
       draw($('plan'), parcels);
-      $('min-out').textContent = o.min + ' m²'; $('street-out').textContent = o.street + ' m'; $('depth-out').textContent = o.depth;
+      $('min-out').textContent = o.min + ' m²'; $('depth-out').textContent = o.depth;
       $('count').textContent = parcels.length;
       $('mean').textContent = Math.round(parcels.reduce(function (s, p) { return s + p.w * p.h * 2.5; }, 0) / parcels.length).toLocaleString('en');
       $('info').textContent = parcels.length + ' parcels · seed ' + seed;
@@ -149,6 +149,10 @@
         $('variants').appendChild(card);
       });
     }
+    // the street's slider and its number field set one value: the slider holds a typed one to its range, and the field shows that on leaving
+    $('street').oninput = function () { $('street-num').value = this.value; };
+    $('street-num').oninput = function () { $('street').value = this.value; };
+    $('street-num').onchange = function () { this.value = $('street').value; };
     document.addEventListener('input', update);
     $('shuffle').onclick = function () { $('seed').value = 1 + Math.floor(Math.random() * 999); update(); };
     $('generate').onclick = function () { $('seed').value = +$('seed').value + 4; update(); };
